@@ -66,14 +66,15 @@
     revealTargets.forEach((el) => el.classList.add("is-visible"));
   }
 
-  // Keep sticky header offset in sync with demo banner height on mobile.
+  // Keep sticky offset vars in sync with measured banner/header heights.
   const banner = document.querySelector(".demo-banner");
-  const syncBannerOffset = () => {
+  const syncStickyOffset = () => {
     if (!banner || !header) return;
-    const height = banner.getBoundingClientRect().height;
-    document.documentElement.style.setProperty("--banner-h", `${height}px`);
+    const root = document.documentElement;
+    root.style.setProperty("--banner-h", `${banner.getBoundingClientRect().height}px`);
+    root.style.setProperty("--header-h", `${header.getBoundingClientRect().height}px`);
   };
 
-  syncBannerOffset();
-  window.addEventListener("resize", syncBannerOffset);
+  syncStickyOffset();
+  window.addEventListener("resize", syncStickyOffset);
 })();

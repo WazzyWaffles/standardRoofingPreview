@@ -16,6 +16,8 @@
   --shadow: 0 18px 40px rgba(7, 22, 40, 0.12);
   --header-h: 4.5rem;
   --banner-h: 2.75rem;
+  --scroll-breathing: 1.25rem; /* 20px between sticky chrome and section */
+  --sticky-offset: calc(var(--banner-h) + var(--header-h) + var(--scroll-breathing));
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
   --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
   --font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
@@ -31,6 +33,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--sticky-offset);
 }
 
 body {
@@ -1067,17 +1070,13 @@ figcaption {
 }
 
 @media (max-width: 640px) {
-  :root {
-    --banner-h: auto;
-  }
-
   .demo-banner p {
     text-align: left;
     line-height: 1.45;
   }
 
   .site-header {
-    top: 0;
+    top: var(--banner-h);
   }
 
   .header-phone {
