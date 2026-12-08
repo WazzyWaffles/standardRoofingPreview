@@ -1,0 +1,19 @@
+{
+  "slug": "toproofinghouston",
+  "companyName": "Top Roofing Houston",
+  "title": "Top Roofing Houston | Redesign Concept by EndlesslyGreene",
+  "description": "Independent website redesign demonstration for Top Roofing Houston by EndlesslyGreene. Preview only — not the live production site.",
+  "canonicalUrl": "https://www.toproofinghouston.com/",
+  "previewPath": "/toproofinghouston/",
+  "status": "preview",
+  "extractable": true,
+  "bodyClass": "demo-toproofinghouston",
+  "entry": "index.html",
+  "directories": {
+    "css": "css",
+    "js": "js",
+    "images": "images",
+    "fonts": "fonts"
+  },
+  "notes": "Self-contained redesign concept using verified business photography and copy from toproofinghouston.com. Legal name Top Roofing LLC; contact info@toproofingtx.com / (832) 699-7663 (832 699 ROOF); address 5821 Southwest Fwy Ste 310, Houston, TX 77057; GAF Certified; BBB accredited stated in site meta; licensed & insured stated on TPO page; 10-year warranty and no-money-upfront noted with restrictions; FinanceMyProject partner; bilingual EN/ES on site; owner named Javier Escalona in engagement brief (site says owners plural). Areas page sometimes lists (832) 553-1970 — demo uses schema/brand number 832-699-7663. Safe to extract. Do not fabricate testimonials."
+}
