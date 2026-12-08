@@ -1,5 +1,9 @@
-# Prepared for access-controlled hosting (e.g. Netlify password protection / site access control).
+# EndlesslyGreene client preview platform
+# Host with password / visitor access control before sharing preview URLs.
 # Do not deploy publicly without client approval.
+
+[build]
+  publish = "."
 
 [[headers]]
   for = "/*"
@@ -9,5 +13,8 @@
     Referrer-Policy = "no-referrer"
     X-Content-Type-Options = "nosniff"
 
-# Optional: enable Netlify visitor access control / password protection in the host dashboard
-# before sharing the demonstration URL.
+# Prefer trailing slashes so relative demo assets resolve correctly.
+[[redirects]]
+  from = "/standardroofing"
+  to = "/standardroofing/"
+  status = 301

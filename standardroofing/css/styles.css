@@ -1,4 +1,7 @@
-/* Standard Roofing Co. — redesign concept by EndlesslyGreene */
+/* Standard Roofing Co. — redesign concept by EndlesslyGreene
+   Scoped to /standardroofing/ only. Do not import into other demos.
+   Optional namespace: body.demo-standardroofing */
+
 
 :root {
   --navy: #0c2340;

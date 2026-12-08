@@ -1,41 +1,21 @@
-# Standard Roofing Company — Homepage Redesign Concept
+# EndlesslyGreene — Client Preview Platform
 
-Independent website redesign demonstration produced by **EndlesslyGreene** for Standard Roofing Company (prospective customer review).
+Centralized, access-controlled website demonstration platform for EndlesslyGreene clients.
 
-**Live business site:** [https://www.standardroofingva.com/](https://www.standardroofingva.com/)  
-**Do not deploy publicly without client approval.**
+**Production domain:** [https://preview.endlesslygreene.com](https://preview.endlesslygreene.com)
 
-## Purpose
+This is **not** a public marketing site and **not** a directory of all demos. Individual company previews are shared via direct URLs only.
 
-A premium, fully responsive homepage concept that emphasizes verified business strengths:
+## Structure
 
-- Three generations of roofing experience / family-owned operation
-- Class A state licensed and insured
-- Residential and commercial roofing
-- Free roof assessments
-- Repair-first approach
-- Owner-supervised crews
-- Chesterfield and surrounding Virginia communities
-
-## Verified information used
-
-Sourced from the current website and public business listings:
-
-| Detail | Source |
+| Path | Purpose |
 | --- | --- |
-| Standard Roofing Company; family owned & operated | standardroofingva.com |
-| Class A state licensed and insured | standardroofingva.com |
-| Established 1978; serving Virginia since 1976 | standardroofingva.com / BBB |
-| Free / honest on-site inspection & estimate | standardroofingva.com |
-| Residential & commercial services and materials list | standardroofingva.com/services |
-| Manufacturer certifications (GAF, CertainTeed, Owens Corning, IKO) | standardroofingva.com/services |
-| Located in Goochland, Virginia | standardroofingva.com |
-| Phones: 804-784-7027 / 804-282-7240 / 804-746-5110 | standardroofingva.com |
-| Owner: Mark A. Plummer | BBB business profile |
+| `/` | Minimal EndlesslyGreene-branded platform landing |
+| `/standardroofing/` | Standard Roofing Company redesign concept |
+| `/platform/` | Shared platform CSS/JS (landing + preview guards) |
+| `DEMO_GUIDE.md` | Instructions for adding future company demos |
 
-Photography on this demonstration is **illustrative stock imagery**, clearly labeled as such — not completed customer projects.
-
-No fabricated reviews, ratings, warranties, project photos, or testimonials are included.
+See **[DEMO_GUIDE.md](./DEMO_GUIDE.md)** before adding or modifying demos.
 
 ## Local preview
 
@@ -43,25 +23,28 @@ No fabricated reviews, ratings, warranties, project photos, or testimonials are 
 python3 -m http.server 8080
 ```
 
-Open `http://localhost:8080`.
+- Landing: http://localhost:8080/
+- Standard Roofing: http://localhost:8080/standardroofing/
 
-## Screenshots
+Always serve from the repository root so `/platform/...` and `<base href>` paths resolve.
 
-Captured after build (see `screenshots/`):
+## Indexing & safety
 
-- `desktop-hero.png` — desktop hero / navigation
-- `desktop-full.png` — desktop capture
-- `mobile-hero.png` — mobile hero
-- `mobile-services.png` — mobile services section
-
-## Indexing & access control
-
-- `<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">`
+- `<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">` on pages
 - `robots.txt` disallows all crawlers
-- `X-Robots-Tag` headers via `netlify.toml`, `vercel.json`, and `_headers`
-- Inquiry form fields and submit button are disabled
-- Host with password protection / visitor access control before sharing
+- `X-Robots-Tag` via `vercel.json`, `netlify.toml`, and `_headers`
+- Inquiry forms disabled; `platform/js/preview-guard.js` reinforces demo-only behavior
+- No advertising or analytics tracking
+- Host with password / visitor access control before sharing preview URLs
 
-## Notes for client review
+## Deploy
 
-This is a design demonstration only. It is not affiliated with the production site’s search listings and should not be published as the live website without approval.
+Static site — compatible with Vercel (preferred) and Netlify. No build step required.
+
+Do not deploy publicly without approval.
+
+## Standard Roofing demo notes
+
+Independent redesign concept for Standard Roofing Company (live site: [standardroofingva.com](https://www.standardroofingva.com/)).
+
+Photography is illustrative stock imagery, labeled as such. No fabricated reviews, ratings, warranties, project photos, or testimonials.
