@@ -217,7 +217,6 @@ p {
   flex-shrink: 0;
 }
 
-.email-link,
 .phone-link {
   font-size: 0.84rem;
   font-weight: 600;
@@ -226,12 +225,7 @@ p {
   white-space: nowrap;
 }
 
-.email-link {
-  display: none;
-}
-
-.phone-link:hover,
-.email-link:hover {
+.phone-link:hover {
   color: var(--heat);
 }
 
@@ -1043,10 +1037,6 @@ p {
 
 /* Responsive */
 @media (max-width: 980px) {
-  .email-link {
-    display: none;
-  }
-
   .project-layout,
   .angel-layout,
   .warranty-layout,
@@ -1149,8 +1139,3 @@ p {
 
 }
 
-@media (min-width: 1280px) {
-  .email-link {
-    display: inline;
-  }
-}
