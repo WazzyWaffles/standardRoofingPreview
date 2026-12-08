@@ -31,16 +31,31 @@
     });
   });
 
+  // Preview-guard disables every input. Re-enable estimate radios only so
+  // visitors can try the replacement / repair paths without submitting.
+  const radios = document.querySelectorAll('input[type="radio"][name="need"]');
+  radios.forEach((radio) => {
+    radio.removeAttribute("disabled");
+    radio.removeAttribute("aria-disabled");
+  });
+
   const estimateField = document.getElementById("estimate_type");
-  const radios = document.querySelectorAll('input[name="need"]');
+
+  const selectEstimate = (value) => {
+    if (!value) return;
+    if (estimateField) {
+      estimateField.disabled = false;
+      estimateField.value = value;
+      estimateField.disabled = true;
+    }
+    radios.forEach((radio) => {
+      radio.checked = radio.value === value;
+    });
+  };
 
   document.querySelectorAll("[data-estimate]").forEach((link) => {
     link.addEventListener("click", () => {
-      const value = link.getAttribute("data-estimate");
-      if (estimateField) estimateField.value = value || "";
-      radios.forEach((radio) => {
-        if (radio.value === value) radio.checked = true;
-      });
+      selectEstimate(link.getAttribute("data-estimate"));
     });
   });
 
