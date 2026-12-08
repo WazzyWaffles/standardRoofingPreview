@@ -1,0 +1,19 @@
+{
+  "slug": "mccartyroofing",
+  "companyName": "McCarty Roofing",
+  "title": "McCarty Roofing | Redesign Concept by EndlesslyGreene",
+  "description": "Independent website redesign demonstration for McCarty Roofing by EndlesslyGreene. Preview only — not the live production site.",
+  "canonicalUrl": "https://www.mccartyroofing.net/",
+  "previewPath": "/mccartyroofing/",
+  "status": "preview",
+  "extractable": true,
+  "bodyClass": "demo-mccartyroofing",
+  "entry": "index.html",
+  "directories": {
+    "css": "css",
+    "js": "js",
+    "images": "images",
+    "fonts": "fonts"
+  },
+  "notes": "Self-contained redesign concept using verified business photography and copy from the live Wix site. Featured project: Liberty University Dorms (named on live portfolio). Owner listed as Craig McCarty (president) per prospect brief. Safe to extract into a standalone repository."
+}

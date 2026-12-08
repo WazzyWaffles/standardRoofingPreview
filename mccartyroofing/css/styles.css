@@ -1,0 +1,959 @@
+/* McCarty Roofing — EndlesslyGreene redesign concept
+   Visual direction: zinc metal + copper craft for Lynchburg specialty roofing.
+   Isolated to body.demo-mccartyroofing — do not import from other demos. */
+
+.demo-mccartyroofing {
+  --ink: #17191c;
+  --ink-soft: #2c3138;
+  --zinc: #6b7480;
+  --zinc-light: #c5ccd4;
+  --panel: #eef0f3;
+  --paper: #f7f8f9;
+  --line: rgba(23, 25, 28, 0.12);
+  --copper: #a8642d;
+  --copper-deep: #8a4f22;
+  --copper-soft: #d4a574;
+  --white: #ffffff;
+  --hero-scrim: linear-gradient(
+    105deg,
+    rgba(17, 19, 22, 0.82) 0%,
+    rgba(17, 19, 22, 0.55) 46%,
+    rgba(17, 19, 22, 0.22) 100%
+  );
+  --font-display: "Fraunces", "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", sans-serif;
+  --max: 72rem;
+  --header-h: 4.5rem;
+  /* Sticky nav clearance + ~20px breathing room (16–24px range) */
+  --scroll-offset: calc(var(--header-h) + 1.25rem);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color: var(--ink);
+  background: var(--paper);
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.demo-mccartyroofing *,
+.demo-mccartyroofing *::before,
+.demo-mccartyroofing *::after {
+  box-sizing: border-box;
+}
+
+html:has(body.demo-mccartyroofing) {
+  scroll-behavior: smooth;
+}
+
+/* Keep in-page anchors clear of the sticky header (nav design unchanged) */
+.demo-mccartyroofing #main,
+.demo-mccartyroofing main > section[id] {
+  scroll-margin-top: var(--scroll-offset);
+}
+
+.demo-mccartyroofing body,
+.demo-mccartyroofing {
+  margin: 0;
+}
+
+.demo-mccartyroofing img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.demo-mccartyroofing a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.demo-mccartyroofing a:hover {
+  color: var(--copper-deep);
+}
+
+.demo-mccartyroofing h1,
+.demo-mccartyroofing h2,
+.demo-mccartyroofing h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.demo-mccartyroofing p {
+  margin: 0;
+}
+
+.demo-mccartyroofing ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.demo-mccartyroofing .skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 1000;
+  background: var(--ink);
+  color: var(--white);
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+}
+
+.demo-mccartyroofing .skip-link:focus {
+  top: 1rem;
+}
+
+.demo-mccartyroofing .demo-banner {
+  background: var(--ink);
+  color: var(--zinc-light);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  padding: 0.65rem 1.25rem;
+  text-align: center;
+}
+
+.demo-mccartyroofing .demo-banner strong {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.demo-mccartyroofing .demo-banner p {
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+/* Buttons */
+
+.demo-mccartyroofing .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  min-height: 3rem;
+  padding: 0.75rem 1.35rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease), transform 0.2s var(--ease);
+}
+
+.demo-mccartyroofing .btn:hover {
+  color: var(--white);
+  transform: translateY(-1px);
+}
+
+.demo-mccartyroofing .btn:disabled,
+.demo-mccartyroofing .btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.demo-mccartyroofing .btn-copper {
+  background: var(--copper);
+  color: var(--white);
+}
+
+.demo-mccartyroofing .btn-copper:hover {
+  background: var(--copper-deep);
+}
+
+.demo-mccartyroofing .btn-ghost {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.45);
+  color: var(--white);
+}
+
+.demo-mccartyroofing .btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--white);
+}
+
+.demo-mccartyroofing .btn-sm {
+  min-height: 2.5rem;
+  padding: 0.55rem 1rem;
+  font-size: 0.875rem;
+}
+
+.demo-mccartyroofing .text-link {
+  display: inline-flex;
+  margin-top: 1.25rem;
+  font-weight: 600;
+  color: var(--copper-deep);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+.demo-mccartyroofing .text-link:hover {
+  color: var(--ink);
+}
+
+.demo-mccartyroofing .eyebrow {
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+
+.demo-mccartyroofing .section-lede {
+  margin-top: 1rem;
+  max-width: 38rem;
+  color: var(--ink-soft);
+}
+
+.demo-mccartyroofing .section-intro {
+  max-width: var(--max);
+  margin: 0 auto 2.5rem;
+  padding: 0 1.5rem;
+}
+
+/* Header */
+
+.demo-mccartyroofing .site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(247, 248, 249, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+
+.demo-mccartyroofing .header-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  min-height: var(--header-h);
+  padding: 0.65rem 1.5rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.demo-mccartyroofing .brand {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.demo-mccartyroofing .brand-logo {
+  width: auto;
+  height: 2.75rem;
+}
+
+.demo-mccartyroofing .primary-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.15rem 1.15rem;
+}
+
+.demo-mccartyroofing .primary-nav a {
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink-soft);
+}
+
+.demo-mccartyroofing .primary-nav a:hover {
+  color: var(--ink);
+}
+
+.demo-mccartyroofing .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.demo-mccartyroofing .phone-link {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.demo-mccartyroofing .nav-toggle {
+  display: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--white);
+  cursor: pointer;
+}
+
+.demo-mccartyroofing .nav-toggle span {
+  display: block;
+  width: 1.1rem;
+  height: 1.5px;
+  margin: 0.28rem auto;
+  background: var(--ink);
+}
+
+/* Hero */
+
+.demo-mccartyroofing .hero {
+  position: relative;
+  min-height: min(92vh, 54rem);
+  display: grid;
+  align-items: end;
+  color: var(--white);
+  overflow: hidden;
+}
+
+.demo-mccartyroofing .hero-media {
+  position: absolute;
+  inset: 0;
+}
+
+.demo-mccartyroofing .hero-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+  transform: scale(1.03);
+  animation: hero-drift 18s var(--ease) both;
+}
+
+.demo-mccartyroofing .hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--hero-scrim);
+}
+
+.demo-mccartyroofing .hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: var(--max);
+  width: 100%;
+  margin: 0 auto;
+  padding: 5.5rem 1.5rem 4rem;
+}
+
+.demo-mccartyroofing .hero-brand {
+  margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4.25rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.demo-mccartyroofing .hero h1 {
+  max-width: 16ch;
+  font-size: clamp(1.55rem, 3.4vw, 2.35rem);
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.demo-mccartyroofing .hero-lede {
+  margin-top: 1.15rem;
+  max-width: 34rem;
+  font-size: 1.0625rem;
+  color: rgba(255, 255, 255, 0.84);
+}
+
+.demo-mccartyroofing .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+@keyframes hero-drift {
+  from {
+    transform: scale(1.08);
+  }
+  to {
+    transform: scale(1.03);
+  }
+}
+
+/* Trust strip */
+
+.demo-mccartyroofing .trust-strip {
+  background: var(--ink);
+  color: var(--zinc-light);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.demo-mccartyroofing .trust-strip ul {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 1rem 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem 1.5rem;
+}
+
+.demo-mccartyroofing .trust-strip li {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Roof systems */
+
+.demo-mccartyroofing .systems {
+  padding: 5rem 0 2rem;
+  background:
+    linear-gradient(180deg, var(--panel) 0%, var(--paper) 100%);
+}
+
+.demo-mccartyroofing .systems h2,
+.demo-mccartyroofing .work h2,
+.demo-mccartyroofing .about h2,
+.demo-mccartyroofing .estimate h2,
+.demo-mccartyroofing .craft h2,
+.demo-mccartyroofing .featured h2 {
+  font-size: clamp(1.85rem, 3.5vw, 2.75rem);
+  max-width: 18ch;
+}
+
+.demo-mccartyroofing .systems-rail {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.demo-mccartyroofing .system-panel {
+  display: grid;
+  grid-template-rows: 14rem auto;
+  border-right: 1px solid var(--line);
+  background: var(--white);
+}
+
+.demo-mccartyroofing .system-panel:last-child {
+  border-right: 0;
+}
+
+.demo-mccartyroofing .system-media {
+  overflow: hidden;
+}
+
+.demo-mccartyroofing .system-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s var(--ease);
+}
+
+.demo-mccartyroofing .system-panel:hover .system-media img {
+  transform: scale(1.04);
+}
+
+.demo-mccartyroofing .system-copy {
+  padding: 1.35rem 1.25rem 1.6rem;
+}
+
+.demo-mccartyroofing .system-copy h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.demo-mccartyroofing .system-copy p {
+  font-size: 0.9375rem;
+  color: var(--ink-soft);
+}
+
+/* Featured project */
+
+.demo-mccartyroofing .featured {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  min-height: 36rem;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.demo-mccartyroofing .featured-media {
+  min-height: 22rem;
+  overflow: hidden;
+}
+
+.demo-mccartyroofing .featured-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.demo-mccartyroofing .featured-copy {
+  padding: clamp(2rem, 5vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.demo-mccartyroofing .featured .eyebrow {
+  color: var(--copper-soft);
+}
+
+.demo-mccartyroofing .featured-lede {
+  margin-top: 1.15rem;
+  color: rgba(255, 255, 255, 0.82);
+  max-width: 34rem;
+}
+
+.demo-mccartyroofing .featured-meta {
+  display: grid;
+  gap: 1rem;
+  margin: 1.75rem 0 2rem;
+  padding: 0;
+}
+
+.demo-mccartyroofing .featured-meta div {
+  display: grid;
+  gap: 0.2rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.demo-mccartyroofing .featured-meta dt {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--zinc-light);
+}
+
+.demo-mccartyroofing .featured-meta dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+.demo-mccartyroofing .featured .btn-copper {
+  align-self: flex-start;
+}
+
+/* Craft */
+
+.demo-mccartyroofing .craft {
+  padding: 5rem 1.5rem;
+  background: var(--paper);
+}
+
+.demo-mccartyroofing .craft-grid {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.demo-mccartyroofing .craft-copy p {
+  margin-top: 1rem;
+  color: var(--ink-soft);
+  max-width: 34rem;
+}
+
+.demo-mccartyroofing .craft-media {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 0.85rem;
+  align-items: end;
+}
+
+.demo-mccartyroofing .craft-media img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.demo-mccartyroofing .craft-media img:first-child {
+  aspect-ratio: 1 / 1.05;
+}
+
+.demo-mccartyroofing .craft-media img:last-child {
+  aspect-ratio: 4 / 5;
+}
+
+/* Work mosaic */
+
+.demo-mccartyroofing .work {
+  padding: 2rem 0 5rem;
+  background: var(--panel);
+}
+
+.demo-mccartyroofing .work-mosaic {
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 1rem;
+}
+
+.demo-mccartyroofing .work-mosaic figure {
+  margin: 0;
+  background: var(--white);
+}
+
+.demo-mccartyroofing .work-mosaic img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.demo-mccartyroofing .work-mosaic .work-wide {
+  grid-column: 1 / -1;
+}
+
+.demo-mccartyroofing .work-mosaic .work-wide img {
+  aspect-ratio: 21 / 9;
+}
+
+.demo-mccartyroofing .work-mosaic figcaption {
+  padding: 0.7rem 0.85rem 0.9rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
+/* About */
+
+.demo-mccartyroofing .about {
+  padding: 5rem 1.5rem;
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(168, 100, 45, 0.08), transparent 45%),
+    var(--paper);
+}
+
+.demo-mccartyroofing .about-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+}
+
+.demo-mccartyroofing .about-columns {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem 2.5rem;
+  color: var(--ink-soft);
+}
+
+.demo-mccartyroofing .about-owner {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+/* Estimate */
+
+.demo-mccartyroofing .estimate {
+  padding: 0 1.5rem 5rem;
+  background: var(--paper);
+}
+
+.demo-mccartyroofing .estimate-panel {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  background: var(--white);
+  border: 1px solid var(--line);
+}
+
+.demo-mccartyroofing .estimate-copy {
+  padding: clamp(1.75rem, 4vw, 3rem);
+  background: var(--ink);
+  color: var(--white);
+}
+
+.demo-mccartyroofing .estimate-copy .eyebrow {
+  color: var(--copper-soft);
+}
+
+.demo-mccartyroofing .estimate-copy > p {
+  margin-top: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.demo-mccartyroofing .estimate-contact {
+  margin-top: 2rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.demo-mccartyroofing .estimate-contact li {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.demo-mccartyroofing .estimate-contact span:first-child {
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--zinc-light);
+}
+
+.demo-mccartyroofing .estimate-contact a {
+  color: var(--white);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.demo-mccartyroofing .estimate-contact a:hover {
+  color: var(--copper-soft);
+}
+
+.demo-mccartyroofing .estimate-form {
+  padding: clamp(1.75rem, 4vw, 3rem);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 1.1rem;
+  align-content: start;
+}
+
+.demo-mccartyroofing .estimate-form .form-note {
+  grid-column: 1 / -1;
+  font-size: 0.8125rem;
+  color: var(--zinc);
+  padding: 0.65rem 0.8rem;
+  background: var(--panel);
+  border-left: 3px solid var(--copper);
+}
+
+.demo-mccartyroofing .estimate-form label {
+  display: grid;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.demo-mccartyroofing .estimate-form label.full {
+  grid-column: 1 / -1;
+}
+
+.demo-mccartyroofing .estimate-form input,
+.demo-mccartyroofing .estimate-form select,
+.demo-mccartyroofing .estimate-form textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  background: var(--paper);
+  padding: 0.75rem 0.85rem;
+  font: inherit;
+  color: var(--ink);
+}
+
+.demo-mccartyroofing .estimate-form .btn {
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin-top: 0.35rem;
+}
+
+/* Footer */
+
+.demo-mccartyroofing .site-footer {
+  background: var(--ink);
+  color: var(--zinc-light);
+  padding: 3rem 1.5rem 2.5rem;
+}
+
+.demo-mccartyroofing .footer-inner {
+  max-width: var(--max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 2rem;
+}
+
+.demo-mccartyroofing .footer-brand img {
+  height: 3rem;
+  width: auto;
+  filter: invert(1);
+  margin-bottom: 0.85rem;
+}
+
+.demo-mccartyroofing .footer-brand p,
+.demo-mccartyroofing .footer-meta p {
+  font-size: 0.9375rem;
+}
+
+.demo-mccartyroofing .footer-meta {
+  display: grid;
+  gap: 0.45rem;
+  justify-items: start;
+}
+
+.demo-mccartyroofing .footer-meta a {
+  color: var(--white);
+  text-decoration: none;
+}
+
+.demo-mccartyroofing .footer-social {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.35rem;
+}
+
+.demo-mccartyroofing .footer-note {
+  grid-column: 1 / -1;
+  margin-top: 0.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 0.8125rem;
+}
+
+/* Reveal motion */
+
+.demo-mccartyroofing [data-reveal] {
+  opacity: 0;
+  transform: translateY(1.1rem);
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+}
+
+.demo-mccartyroofing [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Responsive */
+
+@media (max-width: 980px) {
+  .demo-mccartyroofing .header-inner {
+    grid-template-columns: auto auto;
+  }
+
+  .demo-mccartyroofing .primary-nav {
+    position: fixed;
+    inset: calc(var(--header-h) + 2.4rem) 0 auto 0;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 1rem 1.5rem 1.25rem;
+    transform: translateY(-120%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
+  }
+
+  .demo-mccartyroofing .primary-nav.is-open {
+    transform: none;
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .demo-mccartyroofing .primary-nav ul {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.85rem;
+  }
+
+  .demo-mccartyroofing .primary-nav a {
+    font-size: 1rem;
+  }
+
+  .demo-mccartyroofing .nav-toggle {
+    display: inline-block;
+  }
+
+  .demo-mccartyroofing .header-cta {
+    display: none;
+  }
+
+  .demo-mccartyroofing .systems-rail {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .demo-mccartyroofing .system-panel:nth-child(2n) {
+    border-right: 0;
+  }
+
+  .demo-mccartyroofing .system-panel:nth-child(-n + 2) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .demo-mccartyroofing .featured,
+  .demo-mccartyroofing .craft-grid,
+  .demo-mccartyroofing .estimate-panel,
+  .demo-mccartyroofing .about-columns,
+  .demo-mccartyroofing .footer-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-mccartyroofing .trust-strip ul {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .demo-mccartyroofing .work-mosaic {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-mccartyroofing .work-mosaic .work-wide img,
+  .demo-mccartyroofing .work-mosaic img {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 640px) {
+  .demo-mccartyroofing .phone-link {
+    display: none;
+  }
+
+  .demo-mccartyroofing .hero {
+    min-height: 88vh;
+  }
+
+  .demo-mccartyroofing .hero-content {
+    padding: 4.5rem 1.15rem 3rem;
+  }
+
+  .demo-mccartyroofing .systems-rail,
+  .demo-mccartyroofing .trust-strip ul,
+  .demo-mccartyroofing .estimate-form {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-mccartyroofing .system-panel {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .demo-mccartyroofing .system-panel:last-child {
+    border-bottom: 0;
+  }
+
+  .demo-mccartyroofing .craft-media {
+    grid-template-columns: 1fr;
+  }
+
+  .demo-mccartyroofing .header-inner {
+    padding-inline: 1.15rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-mccartyroofing *,
+  .demo-mccartyroofing *::before,
+  .demo-mccartyroofing *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .demo-mccartyroofing [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+
+  .demo-mccartyroofing .hero-media img {
+    transform: none;
+  }
+}
