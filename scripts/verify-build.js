@@ -56,6 +56,7 @@ assert(/Disallow:\s*\//.test(robots), "robots.txt must Disallow /");
 const vercel = read("vercel.json");
 assert(/X-Robots-Tag/.test(vercel), "vercel.json missing X-Robots-Tag");
 assert(/trailingSlash/.test(vercel), "vercel.json should enable trailingSlash");
+assert(/"outputDirectory"\s*:\s*"\."/.test(vercel), "vercel.json outputDirectory must be \".\" (not public)");
 
 const guard = read("platform/js/preview-guard.js");
 assert(/preventDefault/.test(guard), "preview-guard.js must prevent form submit");

@@ -36,7 +36,7 @@ This guide tells future AI coding agents (and humans) how to add, structure, iso
 │   ├── images/                # Company-only images / media
 │   └── …                      # Optional extra pages, fonts, etc.
 ├── robots.txt                 # Disallow all crawlers
-├── vercel.json                # Headers + trailingSlash
+├── vercel.json                # Headers + trailingSlash + outputDirectory "."
 ├── netlify.toml               # Headers (+ optional redirects)
 ├── _headers                   # Alternate header file for some hosts
 ├── DEMO_GUIDE.md              # This file
@@ -196,7 +196,9 @@ Because demos use absolute `<base href="/{company}/">` and `/platform/...` paths
 
 ## Production build / deploy check (Vercel)
 
-This platform is static. There is no compile step.
+This platform is static. There is no compile step. `npm run build` only verifies required files.
+
+`vercel.json` sets `"outputDirectory": "."` because static files live at the repo root — **not** in a `public/` folder. Do not change this to `public` or Vercel will fail with `STATIC_BUILD_NO_OUT_DIR`.
 
 Before asking for approval to deploy:
 
