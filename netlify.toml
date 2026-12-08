@@ -1,0 +1,13 @@
+# Prepared for access-controlled hosting (e.g. Netlify password protection / site access control).
+# Do not deploy publicly without client approval.
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet"
+    X-Frame-Options = "SAMEORIGIN"
+    Referrer-Policy = "no-referrer"
+    X-Content-Type-Options = "nosniff"
+
+# Optional: enable Netlify visitor access control / password protection in the host dashboard
+# before sharing the demonstration URL.
