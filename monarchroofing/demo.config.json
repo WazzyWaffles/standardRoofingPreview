@@ -1,0 +1,19 @@
+{
+  "slug": "monarchroofing",
+  "companyName": "Monarch Roofing Houston",
+  "title": "Monarch Roofing Houston | Redesign Concept by EndlesslyGreene",
+  "description": "Independent website redesign demonstration for Monarch Roofing Houston by EndlesslyGreene. Preview only — not the live production site.",
+  "canonicalUrl": "https://www.monarch-roofing.com/",
+  "previewPath": "/monarchroofing/",
+  "status": "preview",
+  "extractable": true,
+  "bodyClass": "demo-monarchroofing",
+  "entry": "index.html",
+  "directories": {
+    "css": "css",
+    "js": "js",
+    "images": "images",
+    "fonts": "fonts"
+  },
+  "notes": "Self-contained redesign concept using business imagery and verified business details sourced from monarch-roofing.com. Owner listed on current site as Shane Schlemeyer; phone 832-215-0987; office 1010 Oxford St., Houston, TX 77008; GAF Master Elite and BBB A+ trust signals emphasized on the current site; review module shows 4.7 rating with 158 reviews; site references CertainTeed certification, free inspections, insurance and HOA guidance, and a No-Worries Roof Repair Rebate. Do not fabricate service areas, years in business, or additional credentials."
+}

@@ -74,6 +74,7 @@ Client look-and-feel must never live in `platform/`.
 | H Town Roof & Constructions | `htownroofco/` | https://preview.endlesslygreene.com/htownroofco/ |
 | Roof Fix Houston | `rooffixhouston/` | https://preview.endlesslygreene.com/rooffixhouston/ |
 | Top Roofing Houston | `toproofinghouston/` | https://preview.endlesslygreene.com/toproofinghouston/ |
+| Monarch Roofing Houston | `monarchroofing/` | https://preview.endlesslygreene.com/monarchroofing/ |
 
 Do **not** create a public index/listing page that enumerates all company demos.
 
