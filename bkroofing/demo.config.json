@@ -1,0 +1,19 @@
+{
+  "slug": "bkroofing",
+  "companyName": "BK Roofing & Repairs, LLC",
+  "title": "BK Roofing & Repairs, LLC | Redesign Concept by EndlesslyGreene",
+  "description": "Independent website redesign demonstration for BK Roofing & Repairs, LLC by EndlesslyGreene. Preview only — not the live production site.",
+  "canonicalUrl": "https://www.bkroofingandrepairsllc.com/",
+  "previewPath": "/bkroofing/",
+  "status": "preview",
+  "extractable": true,
+  "bodyClass": "demo-bkroofing",
+  "entry": "index.html",
+  "directories": {
+    "css": "css",
+    "js": "js",
+    "images": "images",
+    "fonts": "fonts"
+  },
+  "notes": "Self-contained redesign concept using client site photography and logo. Safe to extract into a standalone repository when converting to production."
+}

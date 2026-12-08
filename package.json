@@ -4,6 +4,7 @@
   "description": "EndlesslyGreene client website preview platform (static)",
   "scripts": {
     "start": "python3 -m http.server 8080",
-    "build": "node scripts/verify-build.js"
+    "build": "node scripts/verify-build.js",
+    "new-demo": "node scripts/new-demo.js"
   }
 }

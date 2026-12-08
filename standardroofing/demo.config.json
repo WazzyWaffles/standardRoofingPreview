@@ -1,0 +1,19 @@
+{
+  "slug": "standardroofing",
+  "companyName": "Standard Roofing Company",
+  "title": "Standard Roofing Company | Redesign Concept by EndlesslyGreene",
+  "description": "Independent website redesign demonstration for Standard Roofing Company by EndlesslyGreene. Preview only — not the live production site.",
+  "canonicalUrl": "https://www.standardroofingva.com/",
+  "previewPath": "/standardroofing/",
+  "status": "preview",
+  "extractable": true,
+  "bodyClass": "demo-standardroofing",
+  "entry": "index.html",
+  "directories": {
+    "css": "css",
+    "js": "js",
+    "images": "images",
+    "fonts": "fonts"
+  },
+  "notes": "Self-contained redesign concept. Stock photography is illustrative. Safe to copy this entire folder into a standalone repository when converting to production."
+}

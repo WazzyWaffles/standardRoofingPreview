@@ -1,13 +1,22 @@
 #!/usr/bin/env node
 /**
  * Lightweight production verification for the static preview platform.
- * Confirms required paths exist and critical demo/platform contracts hold.
+ * Discovers company demos via demo.config.json and enforces isolation contracts.
  */
 const fs = require("fs");
 const path = require("path");
 
 const root = path.resolve(__dirname, "..");
 const errors = [];
+
+const RESERVED_DIRS = new Set([
+  "platform",
+  "scripts",
+  "node_modules",
+  ".git",
+  ".vercel",
+  ".github",
+]);
 
 function assert(condition, message) {
   if (!condition) errors.push(message);
@@ -19,36 +28,45 @@ function read(rel) {
   return fs.existsSync(full) ? fs.readFileSync(full, "utf8") : "";
 }
 
-const required = [
+function listDemoDirs() {
+  return fs
+    .readdirSync(root, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => entry.name)
+    .filter((name) => !RESERVED_DIRS.has(name) && !name.startsWith("."))
+    .filter((name) => fs.existsSync(path.join(root, name, "demo.config.json")));
+}
+
+function walkFiles(dir, exts, out = []) {
+  if (!fs.existsSync(dir)) return out;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (entry.name === "node_modules" || entry.name === "screenshots") continue;
+      walkFiles(full, exts, out);
+    } else if (exts.some((ext) => entry.name.endsWith(ext))) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+const platformRequired = [
   "index.html",
   "robots.txt",
   "vercel.json",
   "DEMO_GUIDE.md",
   "platform/css/landing.css",
   "platform/js/preview-guard.js",
-  "standardroofing/index.html",
-  "standardroofing/css/styles.css",
-  "standardroofing/js/main.js",
-  "standardroofing/images/hero.jpg",
-  "standardroofing/images/residential.jpg",
-  "standardroofing/images/commercial.jpg",
-  "standardroofing/images/shingles.jpg",
-  "standardroofing/images/storm.jpg",
 ];
 
-required.forEach((rel) => assert(fs.existsSync(path.join(root, rel)), `Missing: ${rel}`));
+platformRequired.forEach((rel) =>
+  assert(fs.existsSync(path.join(root, rel)), `Missing: ${rel}`)
+);
 
 const landing = read("index.html");
 assert(/noindex/.test(landing), "Root landing missing noindex");
 assert(/EndlesslyGreene/.test(landing), "Root landing missing EndlesslyGreene brand");
-assert(!/standardroofing/.test(landing), "Root landing must not link/list company demos");
-
-const demo = read("standardroofing/index.html");
-assert(/noindex/.test(demo), "Demo missing noindex");
-assert(/base href="\/standardroofing\/"/.test(demo), "Demo missing <base href>");
-assert(/preview-guard\.js/.test(demo), "Demo missing preview-guard.js");
-assert(/demo-standardroofing/.test(demo), "Demo missing body namespace class");
-assert(/disabled/.test(demo), "Demo form controls should be disabled");
 
 const robots = read("robots.txt");
 assert(/Disallow:\s*\//.test(robots), "robots.txt must Disallow /");
@@ -56,10 +74,96 @@ assert(/Disallow:\s*\//.test(robots), "robots.txt must Disallow /");
 const vercel = read("vercel.json");
 assert(/X-Robots-Tag/.test(vercel), "vercel.json missing X-Robots-Tag");
 assert(/trailingSlash/.test(vercel), "vercel.json should enable trailingSlash");
-assert(/"outputDirectory"\s*:\s*"\."/.test(vercel), "vercel.json outputDirectory must be \".\" (not public)");
+assert(
+  /"outputDirectory"\s*:\s*"\."/.test(vercel),
+  'vercel.json outputDirectory must be "." (not public)'
+);
 
 const guard = read("platform/js/preview-guard.js");
 assert(/preventDefault/.test(guard), "preview-guard.js must prevent form submit");
+
+const demos = listDemoDirs();
+assert(demos.length > 0, "No company demos found (expected */demo.config.json)");
+
+// Root landing must never enumerate company demos.
+demos.forEach((slug) => {
+  assert(
+    !new RegExp(`/${slug}/?["'\\s>]`).test(landing) &&
+      !landing.includes(`href="/${slug}`) &&
+      !landing.includes(`href='/${slug}`),
+    `Root landing must not link/list company demo: ${slug}`
+  );
+});
+
+demos.forEach((slug) => {
+  const configRel = `${slug}/demo.config.json`;
+  const configRaw = read(configRel);
+  let config;
+  try {
+    config = JSON.parse(configRaw);
+  } catch {
+    assert(false, `${configRel} is not valid JSON`);
+    return;
+  }
+
+  assert(config.slug === slug, `${configRel}: slug must equal folder name "${slug}"`);
+  assert(config.previewPath === `/${slug}/`, `${configRel}: previewPath must be "/${slug}/"`);
+  assert(config.extractable === true, `${configRel}: extractable must be true`);
+  assert(typeof config.companyName === "string" && config.companyName, `${configRel}: companyName required`);
+  assert(typeof config.bodyClass === "string" && config.bodyClass, `${configRel}: bodyClass required`);
+
+  const indexRel = `${slug}/index.html`;
+  const demoHtml = read(indexRel);
+  assert(/noindex/.test(demoHtml), `${slug}: missing noindex`);
+  assert(
+    new RegExp(`base href="/${slug}/"`).test(demoHtml),
+    `${slug}: missing <base href="/${slug}/">`
+  );
+  assert(/preview-guard\.js/.test(demoHtml), `${slug}: missing preview-guard.js`);
+  assert(
+    new RegExp(`class="[^"]*${config.bodyClass}`).test(demoHtml) ||
+      demoHtml.includes(`class="${config.bodyClass}"`),
+    `${slug}: missing body namespace class ${config.bodyClass}`
+  );
+
+  assert(fs.existsSync(path.join(root, slug, "css")), `${slug}: missing css/ directory`);
+  assert(fs.existsSync(path.join(root, slug, "js")), `${slug}: missing js/ directory`);
+  assert(fs.existsSync(path.join(root, slug, "images")), `${slug}: missing images/ directory`);
+
+  // Isolation: demo source must not reference other company demo paths.
+  const otherSlugs = demos.filter((other) => other !== slug);
+  const sourceFiles = walkFiles(path.join(root, slug), [".html", ".css", ".js", ".json"]);
+  sourceFiles.forEach((file) => {
+    const rel = path.relative(root, file);
+    const text = fs.readFileSync(file, "utf8");
+    otherSlugs.forEach((other) => {
+      const patterns = [
+        new RegExp(`/${other}/`),
+        new RegExp(`\\.\\./${other}(/|")`),
+        new RegExp(`["']${other}/`),
+      ];
+      patterns.forEach((pattern) => {
+        assert(!pattern.test(text), `${rel}: must not depend on other demo "${other}"`);
+      });
+    });
+  });
+});
+
+// Preserve known Standard Roofing asset contract without coupling other demos to it.
+if (demos.includes("standardroofing")) {
+  [
+    "standardroofing/css/styles.css",
+    "standardroofing/js/main.js",
+    "standardroofing/images/hero.jpg",
+    "standardroofing/images/residential.jpg",
+    "standardroofing/images/commercial.jpg",
+    "standardroofing/images/shingles.jpg",
+    "standardroofing/images/storm.jpg",
+  ].forEach((rel) => assert(fs.existsSync(path.join(root, rel)), `Missing: ${rel}`));
+
+  const demo = read("standardroofing/index.html");
+  assert(/disabled/.test(demo), "standardroofing: form controls should be disabled");
+}
 
 if (errors.length) {
   console.error("Build verification failed:\n");
@@ -69,4 +173,4 @@ if (errors.length) {
 
 console.log("Production build verification passed.");
 console.log("Static platform ready for Vercel (no compile step).");
-console.log("Demo path: /standardroofing/");
+console.log(`Isolated demos (${demos.length}): ${demos.map((s) => `/${s}/`).join(", ")}`);
