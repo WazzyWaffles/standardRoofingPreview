@@ -1,0 +1,19 @@
+{
+  "slug": "apiroofing",
+  "companyName": "API Roofing & Construction",
+  "title": "API Roofing & Construction | Redesign Concept by EndlesslyGreene",
+  "description": "Independent website redesign demonstration for API Roofing & Construction by EndlesslyGreene. Preview only — not the live production site.",
+  "canonicalUrl": "https://www.apiroofingandconstruction.com/",
+  "previewPath": "/apiroofing/",
+  "status": "preview",
+  "extractable": true,
+  "bodyClass": "demo-apiroofing",
+  "entry": "index.html",
+  "directories": {
+    "css": "css",
+    "js": "js",
+    "images": "images",
+    "fonts": "fonts"
+  },
+  "notes": "Self-contained redesign concept. Logo sourced from the live site for brand recognition; photography is illustrative stock (their site prohibits republication of project images). Safe to extract into a standalone repository when converting to production."
+}
