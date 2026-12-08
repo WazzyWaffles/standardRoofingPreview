@@ -1,0 +1,19 @@
+{
+  "slug": "htownroofco",
+  "companyName": "H Town Roof & Constructions",
+  "title": "H Town Roof & Constructions | Redesign Concept by EndlesslyGreene",
+  "description": "Independent website redesign demonstration for H Town Roof & Constructions by EndlesslyGreene. Preview only — not the live production site.",
+  "canonicalUrl": "https://htownroofco.com/",
+  "previewPath": "/htownroofco/",
+  "status": "preview",
+  "extractable": true,
+  "bodyClass": "demo-htownroofco",
+  "entry": "index.html",
+  "directories": {
+    "css": "css",
+    "js": "js",
+    "images": "images",
+    "fonts": "fonts"
+  },
+  "notes": "Self-contained redesign concept using verified business photography and copy from htownroofco.com. Owner Angel Oliveros; published email angel.oliveros@htownroofco.com; 10-year workmanship warranty; Texas certified property inspector background. Safe to extract into a standalone repository. Do not fabricate testimonials."
+}
