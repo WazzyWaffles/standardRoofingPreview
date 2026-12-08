@@ -1,0 +1,19 @@
+{
+  "slug": "dillonroofing",
+  "companyName": "Dillon Roofing",
+  "title": "Dillon Roofing | Redesign Concept by EndlesslyGreene",
+  "description": "Independent website redesign demonstration for Dillon Roofing by EndlesslyGreene. Preview only — not the live production site.",
+  "canonicalUrl": "https://www.dillon-roofing.com/",
+  "previewPath": "/dillonroofing/",
+  "status": "preview",
+  "extractable": true,
+  "bodyClass": "demo-dillonroofing",
+  "entry": "index.html",
+  "directories": {
+    "css": "css",
+    "js": "js",
+    "images": "images",
+    "fonts": "fonts"
+  },
+  "notes": "Self-contained redesign concept using verified business photography from the live site. Safe to extract into a standalone repository. Business email verified via Facebook About: bradley@dillon-roofing.com. Live site lists Franklin County / Rocky Mount roots; Facebook lists Tall Tree Rd, Wirtz, VA."
+}
