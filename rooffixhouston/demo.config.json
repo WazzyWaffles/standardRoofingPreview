@@ -1,0 +1,19 @@
+{
+  "slug": "rooffixhouston",
+  "companyName": "Roof Fix Houston",
+  "title": "Roof Fix Houston | Redesign Concept by EndlesslyGreene",
+  "description": "Independent website redesign demonstration for Roof Fix Houston by EndlesslyGreene. Preview only — not the live production site.",
+  "canonicalUrl": "https://rooffixhouston.com/",
+  "previewPath": "/rooffixhouston/",
+  "status": "preview",
+  "extractable": true,
+  "bodyClass": "demo-rooffixhouston",
+  "entry": "index.html",
+  "directories": {
+    "css": "css",
+    "js": "js",
+    "images": "images",
+    "fonts": "fonts"
+  },
+  "notes": "Self-contained redesign concept using verified business photography and copy from rooffixhouston.com. Owner Usslyes Logan; contact logan@rooffixusa.com / (713) 904-3904; address 2626 S Loop W Fwy Ste 632, Houston, TX 77054; GAF Certified Plus, Owens Corning Preferred, IKO RoofPro Select; BBB A+ stated on site; foundingDate 2017 in schema.org. Safe to extract. Do not fabricate testimonials."
+}

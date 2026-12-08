@@ -72,6 +72,7 @@ Client look-and-feel must never live in `platform/`.
 | Dillon Roofing | `dillonroofing/` | https://preview.endlesslygreene.com/dillonroofing/ |
 | McCarty Roofing | `mccartyroofing/` | https://preview.endlesslygreene.com/mccartyroofing/ |
 | H Town Roof & Constructions | `htownroofco/` | https://preview.endlesslygreene.com/htownroofco/ |
+| Roof Fix Houston | `rooffixhouston/` | https://preview.endlesslygreene.com/rooffixhouston/ |
 
 Do **not** create a public index/listing page that enumerates all company demos.
 
