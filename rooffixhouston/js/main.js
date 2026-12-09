@@ -82,18 +82,24 @@
 
   if (badgeViewport && badgeTrack && badgeSource) {
     let resizeTimer = 0;
+    const badgeCarousel = badgeViewport.closest(".badge-carousel");
 
     const syncBadgeCarousel = () => {
+      // Measure the unique badge set unconstrained, then size the window to match.
+      badgeCarousel?.style.removeProperty("--badge-carousel-window");
       const groupWidth = badgeSource.getBoundingClientRect().width;
-      const viewportWidth = badgeViewport.getBoundingClientRect().width;
-      if (!groupWidth || !viewportWidth) return;
+      const hostWidth = badgeCarousel?.getBoundingClientRect().width || groupWidth;
+      if (!groupWidth) return;
+
+      const windowWidth = Math.min(groupWidth, hostWidth);
+      badgeCarousel?.style.setProperty("--badge-carousel-window", `${windowWidth}px`);
 
       [...badgeTrack.querySelectorAll(".badge-carousel-group")].slice(1).forEach((node) => {
         node.remove();
       });
 
-      // Keep enough copies that one full group can leave the viewport without gaps.
-      const copiesNeeded = Math.max(2, Math.ceil(viewportWidth / groupWidth) + 1);
+      // Two copies: as the first set leaves, the second set is already entering.
+      const copiesNeeded = Math.max(2, Math.ceil(windowWidth / groupWidth) + 1);
       for (let i = 1; i < copiesNeeded; i += 1) {
         const clone = badgeSource.cloneNode(true);
         clone.setAttribute("aria-hidden", "true");

@@ -491,27 +491,33 @@ body.nav-open .nav-toggle span:nth-child(3) {
   padding-block: 1.75rem;
 }
 
+.badge-carousel {
+  display: flex;
+  justify-content: center;
+}
+
+.badge-carousel[data-reveal] {
+  transform: none;
+}
+
 .badge-carousel-viewport {
-  width: 100%;
+  width: var(--badge-carousel-window, min(100%, 56rem));
+  max-width: 100%;
   overflow: hidden;
   mask-image: linear-gradient(
     90deg,
     transparent 0%,
-    #000 8%,
-    #000 92%,
+    #000 6%,
+    #000 94%,
     transparent 100%
   );
   -webkit-mask-image: linear-gradient(
     90deg,
     transparent 0%,
-    #000 8%,
-    #000 92%,
+    #000 6%,
+    #000 94%,
     transparent 100%
   );
-}
-
-.badge-carousel[data-reveal] {
-  transform: none;
 }
 
 .badge-carousel-track {
