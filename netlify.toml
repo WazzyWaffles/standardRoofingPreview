@@ -78,3 +78,8 @@
   from = "/canekllc"
   to = "/canekllc/"
   status = 301
+
+[[redirects]]
+  from = "/ferrisroofing"
+  to = "/ferrisroofing/"
+  status = 301

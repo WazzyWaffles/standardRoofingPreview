@@ -1,0 +1,19 @@
+{
+  "slug": "ferrisroofing",
+  "companyName": "Ferris Roofing Contractors",
+  "title": "Ferris Roofing Contractors | Redesign Concept by EndlesslyGreene",
+  "description": "Independent website redesign demonstration for Ferris Roofing Contractors by EndlesslyGreene. Preview only — not the live production site.",
+  "canonicalUrl": "https://ferrisroofing.com/",
+  "previewPath": "/ferrisroofing/",
+  "status": "preview",
+  "extractable": true,
+  "bodyClass": "demo-ferrisroofing",
+  "entry": "index.html",
+  "directories": {
+    "css": "css",
+    "js": "js",
+    "images": "images",
+    "fonts": "fonts"
+  },
+  "notes": "Self-contained redesign concept for Ferris Roofing Contractors (ferrisroofing.com). Owner/President Patrick T. Ferris; Texas offices Fort Worth & Everman; Florida office Gulf Breeze (license #CCC1337673); TX (817) 595-0500; FL (850) 287-7700; BBB A+ accredited; established 1991; members of NRCA, RCAT, NTRCA per company About page. Photography from assets published on the client site. Customer quotes shown are published on ferrisroofing.com for demonstration context only. Do not invent review counts, star ratings, or warranty terms beyond what the company publishes."
+}

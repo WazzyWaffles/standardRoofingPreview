@@ -79,6 +79,7 @@ Client look-and-feel must never live in `platform/`.
 | CSI Renovations & Roofing | `csiroofers/` | https://preview.endlesslygreene.com/csiroofers/ |
 | Tarrant Roofing | `tarrantroofing/` | https://preview.endlesslygreene.com/tarrantroofing/ |
 | Canek Roofing & Construction | `canekllc/` | https://preview.endlesslygreene.com/canekllc/ |
+| Ferris Roofing Contractors | `ferrisroofing/` | https://preview.endlesslygreene.com/ferrisroofing/ |
 
 Do **not** create a public index/listing page that enumerates all company demos.
 
