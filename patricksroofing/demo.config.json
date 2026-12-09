@@ -1,0 +1,19 @@
+{
+  "slug": "patricksroofing",
+  "companyName": "Patrick's Roofing LLC",
+  "title": "Patrick's Roofing LLC | Redesign Concept by EndlesslyGreene",
+  "description": "Independent website redesign demonstration for Patrick's Roofing LLC by EndlesslyGreene. Preview only — not the live production site.",
+  "canonicalUrl": "https://www.patricksroofing.com/",
+  "previewPath": "/patricksroofing/",
+  "status": "preview",
+  "extractable": true,
+  "bodyClass": "demo-patricksroofing",
+  "entry": "index.html",
+  "directories": {
+    "css": "css",
+    "js": "js",
+    "images": "images",
+    "fonts": "fonts"
+  },
+  "notes": "Self-contained redesign concept using business imagery and verified details from patricksroofing.com. Owner Patrick Malpass; phone 817-528-2991; address 5524 Monthaven Dr, Fort Worth, TX 76137; family-owned Fort Worth roofing since 1992; BBB A+; CertainTeed ShingleMaster; 3-year no-leak guarantee; owner personally involved on jobs; service areas include Fort Worth, Keller, Southlake, Colleyville, HEB cities, Roanoke, and Lantana. Do not invent Google review counts or unverified warranties."
+}
