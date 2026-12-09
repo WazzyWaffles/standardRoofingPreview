@@ -77,6 +77,7 @@ Client look-and-feel must never live in `platform/`.
 | Monarch Roofing Houston | `monarchroofing/` | https://preview.endlesslygreene.com/monarchroofing/ |
 | Patrick's Roofing LLC | `patricksroofing/` | https://preview.endlesslygreene.com/patricksroofing/ |
 | CSI Renovations & Roofing | `csiroofers/` | https://preview.endlesslygreene.com/csiroofers/ |
+| Tarrant Roofing | `tarrantroofing/` | https://preview.endlesslygreene.com/tarrantroofing/ |
 
 Do **not** create a public index/listing page that enumerates all company demos.
 

@@ -1,0 +1,19 @@
+{
+  "slug": "tarrantroofing",
+  "companyName": "Tarrant Roofing",
+  "title": "Tarrant Roofing | Redesign Concept by EndlesslyGreene",
+  "description": "Independent website redesign demonstration for Tarrant Roofing by EndlesslyGreene. Preview only — not the live production site.",
+  "canonicalUrl": "https://tarrantroofing.com/",
+  "previewPath": "/tarrantroofing/",
+  "status": "preview",
+  "extractable": true,
+  "bodyClass": "demo-tarrantroofing",
+  "entry": "index.html",
+  "directories": {
+    "css": "css",
+    "js": "js",
+    "images": "images",
+    "fonts": "fonts"
+  },
+  "notes": "Self-contained redesign concept for Tarrant Roofing (tarrantroofing.com). Owner Danny D. Leverett; HQ 1900 Handley Ederville Road, Fort Worth, TX 76118; GC ID 12512; BBB A+; family-owned since 1994; Lifetime Workmanship Guarantee on residential installs; locations Fort Worth, Dallas, Highland Village, Austin, San Antonio; commercial division serves lower 48. Photography includes assets published on the client site plus illustrative labels where needed. Do not invent review counts, star ratings, or unauthorized testimonials."
+}
