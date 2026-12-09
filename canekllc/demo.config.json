@@ -1,0 +1,19 @@
+{
+  "slug": "canekllc",
+  "companyName": "Canek Roofing & Construction",
+  "title": "Canek Roofing & Construction | Redesign Concept by EndlesslyGreene",
+  "description": "Independent website redesign demonstration for Canek Roofing & Construction by EndlesslyGreene. Preview only — not the live production site.",
+  "canonicalUrl": "https://canekllc.com/",
+  "previewPath": "/canekllc/",
+  "status": "preview",
+  "extractable": true,
+  "bodyClass": "demo-canekllc",
+  "entry": "index.html",
+  "directories": {
+    "css": "css",
+    "js": "js",
+    "images": "images",
+    "fonts": "fonts"
+  },
+  "notes": "Self-contained redesign concept for Canek Roofing & Construction LLC (canekllc.com). Owner/manager Cristian Rodriguez; Fort Worth address 1617 Park Pl Ave; phone (817) 793-2344; email info@canekllc.com; BBB A+ accredited; business started 2017. Photography from assets published on the client site. Customer quotes shown are published on canekllc.com for demonstration context only. Do not invent review counts, star ratings, license numbers, or warranty terms beyond what the site states."
+}
