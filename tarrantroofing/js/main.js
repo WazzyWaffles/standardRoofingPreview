@@ -47,4 +47,51 @@
   if (hero) {
     requestAnimationFrame(() => hero.classList.add("is-ready"));
   }
+
+  const badgeViewport = document.querySelector(".badge-carousel-viewport");
+  const badgeTrack = document.querySelector(".badge-carousel-track");
+  const badgeSource = badgeTrack?.querySelector(".badge-carousel-group");
+
+  if (badgeViewport && badgeTrack && badgeSource) {
+    let resizeTimer = 0;
+    const badgeCarousel = badgeViewport.closest(".badge-carousel");
+
+    const syncBadgeCarousel = () => {
+      badgeCarousel?.style.removeProperty("--badge-carousel-window");
+      const groupWidth = badgeSource.getBoundingClientRect().width;
+      const hostWidth = badgeCarousel?.getBoundingClientRect().width || groupWidth;
+      if (!groupWidth) return;
+
+      const windowWidth = Math.min(groupWidth, hostWidth);
+      badgeCarousel?.style.setProperty("--badge-carousel-window", `${windowWidth}px`);
+
+      [...badgeTrack.querySelectorAll(".badge-carousel-group")].slice(1).forEach((node) => {
+        node.remove();
+      });
+
+      const copiesNeeded = Math.max(2, Math.ceil(windowWidth / groupWidth) + 1);
+      for (let i = 1; i < copiesNeeded; i += 1) {
+        const clone = badgeSource.cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        clone.querySelectorAll("img[alt]").forEach((img) => {
+          img.setAttribute("alt", "");
+        });
+        badgeTrack.appendChild(clone);
+      }
+
+      badgeTrack.style.setProperty("--badge-carousel-distance", `${groupWidth}px`);
+      badgeTrack.style.removeProperty("animation");
+      void badgeTrack.offsetWidth;
+      badgeTrack.style.animation = "";
+    };
+
+    const scheduleSync = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(syncBadgeCarousel, 100);
+    };
+
+    syncBadgeCarousel();
+    window.addEventListener("load", syncBadgeCarousel, { once: true });
+    window.addEventListener("resize", scheduleSync, { passive: true });
+  }
 })();
