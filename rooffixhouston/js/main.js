@@ -75,4 +75,47 @@
   } else {
     revealNodes.forEach((node) => node.classList.add("is-visible"));
   }
+
+  const badgeViewport = document.querySelector(".badge-carousel-viewport");
+  const badgeTrack = document.querySelector(".badge-carousel-track");
+  const badgeSource = badgeTrack?.querySelector(".badge-carousel-group");
+
+  if (badgeViewport && badgeTrack && badgeSource) {
+    let resizeTimer = 0;
+
+    const syncBadgeCarousel = () => {
+      const groupWidth = badgeSource.getBoundingClientRect().width;
+      const viewportWidth = badgeViewport.getBoundingClientRect().width;
+      if (!groupWidth || !viewportWidth) return;
+
+      [...badgeTrack.querySelectorAll(".badge-carousel-group")].slice(1).forEach((node) => {
+        node.remove();
+      });
+
+      // Keep enough copies that one full group can leave the viewport without gaps.
+      const copiesNeeded = Math.max(2, Math.ceil(viewportWidth / groupWidth) + 1);
+      for (let i = 1; i < copiesNeeded; i += 1) {
+        const clone = badgeSource.cloneNode(true);
+        clone.setAttribute("aria-hidden", "true");
+        clone.querySelectorAll("img[alt]").forEach((img) => {
+          img.setAttribute("alt", "");
+        });
+        badgeTrack.appendChild(clone);
+      }
+
+      badgeTrack.style.setProperty("--badge-carousel-distance", `${groupWidth}px`);
+      badgeTrack.style.removeProperty("animation");
+      void badgeTrack.offsetWidth;
+      badgeTrack.style.animation = "";
+    };
+
+    const scheduleSync = () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(syncBadgeCarousel, 100);
+    };
+
+    syncBadgeCarousel();
+    window.addEventListener("load", syncBadgeCarousel, { once: true });
+    window.addEventListener("resize", scheduleSync, { passive: true });
+  }
 })();

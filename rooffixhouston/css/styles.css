@@ -510,6 +510,10 @@ body.nav-open .nav-toggle span:nth-child(3) {
   );
 }
 
+.badge-carousel[data-reveal] {
+  transform: none;
+}
+
 .badge-carousel-track {
   display: flex;
   width: max-content;
@@ -517,6 +521,10 @@ body.nav-open .nav-toggle span:nth-child(3) {
   will-change: transform;
   backface-visibility: hidden;
   animation: badge-carousel 36s linear infinite;
+}
+
+.badge-carousel:hover .badge-carousel-track {
+  animation-play-state: paused;
 }
 
 .badge-carousel-group {
@@ -557,7 +565,8 @@ body.nav-open .nav-toggle span:nth-child(3) {
     transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translate3d(-50%, 0, 0);
+    /* One group width — set in px by JS; 25% fallback for 4 equal HTML groups */
+    transform: translate3d(calc(-1 * var(--badge-carousel-distance, 25%)), 0, 0);
   }
 }
 
