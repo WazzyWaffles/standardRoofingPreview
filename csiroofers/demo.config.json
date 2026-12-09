@@ -1,0 +1,19 @@
+{
+  "slug": "csiroofers",
+  "companyName": "CSI Renovations & Roofing",
+  "title": "CSI Renovations & Roofing | Redesign Concept by EndlesslyGreene",
+  "description": "Independent website redesign demonstration for CSI Renovations & Roofing by EndlesslyGreene. Preview only — not the live production site.",
+  "canonicalUrl": "https://www.csiroofers.com/",
+  "previewPath": "/csiroofers/",
+  "status": "preview",
+  "extractable": true,
+  "bodyClass": "demo-csiroofers",
+  "entry": "index.html",
+  "directories": {
+    "css": "css",
+    "js": "js",
+    "images": "images",
+    "fonts": "fonts"
+  },
+  "notes": "Self-contained redesign concept for CSI Renovations & Roofing (csiroofers.com). Owner Christopher Irving; phone (817) 503-2177; Keller mailing 230 N Main St and Fort Worth office 2029 N Main St; also Fairfield Bay, AR. Strengths: complimentary drone inspection with heat mapping, commercial TPO/flat/multi-family, residential roofing, 24/7 storm response, Owens Corning Preferred, CertainTeed ShingleMaster, Elevate Licensed Contractor. Photography is illustrative stock except logo from client site. Do not invent review counts, warranties, or project photos."
+}
