@@ -1,6 +1,9 @@
 # EndlesslyGreene client preview platform
 # Host with password / visitor access control before sharing preview URLs.
+# Netlify: Site settings → Access control → Visitor access (password gate).
+# Vercel: Project → Deployment Protection → Password Protection.
 # Do not deploy publicly without client approval.
+# Indexing is blocked via X-Robots-Tag + per-page noindex meta (not robots.txt alone).
 
 [build]
   publish = "."
@@ -11,6 +14,7 @@
     X-Frame-Options = "SAMEORIGIN"
     Referrer-Policy = "no-referrer"
     X-Content-Type-Options = "nosniff"
+    X-Robots-Tag = "noindex, nofollow, noarchive, nosnippet"
 
 # Prefer trailing slashes so relative demo assets resolve correctly.
 [[redirects]]

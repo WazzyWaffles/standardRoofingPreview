@@ -42,7 +42,8 @@ npm run build                                          # verify isolation contra
 - `X-Robots-Tag` via `vercel.json`, `netlify.toml`, and `_headers`
 - Inquiry forms disabled; `platform/js/preview-guard.js` reinforces demo-only behavior
 - No advertising or analytics tracking
-- Host with password / visitor access control before sharing preview URLs
+- Host with password / visitor access control before sharing preview URLs (Vercel Deployment Protection or Netlify visitor access)
+- No `sitemap.xml` — prospect demo URLs must never be listed for crawlers
 
 ## Deploy
 

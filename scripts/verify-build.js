@@ -55,6 +55,8 @@ const platformRequired = [
   "index.html",
   "robots.txt",
   "vercel.json",
+  "netlify.toml",
+  "_headers",
   "DEMO_GUIDE.md",
   "platform/css/landing.css",
   "platform/js/preview-guard.js",
@@ -65,24 +67,30 @@ platformRequired.forEach((rel) =>
 );
 
 const landing = read("index.html");
-assert(/content="index,\s*follow"/.test(landing), "Root landing missing index, follow robots meta");
+assert(
+  /content="noindex,\s*nofollow,\s*noarchive,\s*nosnippet"/.test(landing),
+  "Root landing missing noindex robots meta"
+);
 assert(/EndlesslyGreene/.test(landing), "Root landing missing EndlesslyGreene brand");
 
 const robots = read("robots.txt");
-assert(/Allow:\s*\//.test(robots), "robots.txt must Allow /");
-assert(
-  /Sitemap:\s*https:\/\/preview\.endlesslygreene\.com\/sitemap\.xml/.test(robots),
-  "robots.txt must reference sitemap.xml"
-);
-assert(fs.existsSync(path.join(root, "sitemap.xml")), "Missing: sitemap.xml");
+assert(/Disallow:\s*\//.test(robots), "robots.txt must Disallow /");
+assert(!/Sitemap:/i.test(robots), "robots.txt must not reference a Sitemap");
+assert(!fs.existsSync(path.join(root, "sitemap.xml")), "sitemap.xml must not exist on preview platform");
 
 const vercel = read("vercel.json");
-assert(!/noindex/.test(vercel), "vercel.json must not set noindex X-Robots-Tag");
+assert(/X-Robots-Tag/.test(vercel) && /noindex/.test(vercel), "vercel.json must set noindex X-Robots-Tag");
 assert(/trailingSlash/.test(vercel), "vercel.json should enable trailingSlash");
 assert(
   /"outputDirectory"\s*:\s*"\."/.test(vercel),
   'vercel.json outputDirectory must be "." (not public)'
 );
+
+const netlify = read("netlify.toml");
+assert(/X-Robots-Tag/.test(netlify) && /noindex/.test(netlify), "netlify.toml must set noindex X-Robots-Tag");
+
+const headersFile = read("_headers");
+assert(/X-Robots-Tag/.test(headersFile) && /noindex/.test(headersFile), "_headers must set noindex X-Robots-Tag");
 
 const guard = read("platform/js/preview-guard.js");
 assert(/preventDefault/.test(guard), "preview-guard.js must prevent form submit");
@@ -119,7 +127,10 @@ demos.forEach((slug) => {
 
   const indexRel = `${slug}/index.html`;
   const demoHtml = read(indexRel);
-  assert(/content="index,\s*follow"/.test(demoHtml), `${slug}: missing index, follow robots meta`);
+  assert(
+    /content="noindex,\s*nofollow,\s*noarchive,\s*nosnippet"/.test(demoHtml),
+    `${slug}: missing noindex robots meta`
+  );
   assert(
     new RegExp(`base href="/${slug}/"`).test(demoHtml),
     `${slug}: missing <base href="/${slug}/">`

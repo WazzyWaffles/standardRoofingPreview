@@ -1,5 +1,4 @@
-# EndlesslyGreene client preview platform
+# EndlesslyGreene client preview platform — private demonstrations only.
+# Do not rely on robots.txt alone; pages also emit noindex meta + X-Robots-Tag.
 User-agent: *
-Allow: /
-
-Sitemap: https://preview.endlesslygreene.com/sitemap.xml
+Disallow: /
