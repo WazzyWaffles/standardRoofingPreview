@@ -65,14 +65,19 @@ platformRequired.forEach((rel) =>
 );
 
 const landing = read("index.html");
-assert(/noindex/.test(landing), "Root landing missing noindex");
+assert(/content="index,\s*follow"/.test(landing), "Root landing missing index, follow robots meta");
 assert(/EndlesslyGreene/.test(landing), "Root landing missing EndlesslyGreene brand");
 
 const robots = read("robots.txt");
-assert(/Disallow:\s*\//.test(robots), "robots.txt must Disallow /");
+assert(/Allow:\s*\//.test(robots), "robots.txt must Allow /");
+assert(
+  /Sitemap:\s*https:\/\/preview\.endlesslygreene\.com\/sitemap\.xml/.test(robots),
+  "robots.txt must reference sitemap.xml"
+);
+assert(fs.existsSync(path.join(root, "sitemap.xml")), "Missing: sitemap.xml");
 
 const vercel = read("vercel.json");
-assert(/X-Robots-Tag/.test(vercel), "vercel.json missing X-Robots-Tag");
+assert(!/noindex/.test(vercel), "vercel.json must not set noindex X-Robots-Tag");
 assert(/trailingSlash/.test(vercel), "vercel.json should enable trailingSlash");
 assert(
   /"outputDirectory"\s*:\s*"\."/.test(vercel),
@@ -114,7 +119,7 @@ demos.forEach((slug) => {
 
   const indexRel = `${slug}/index.html`;
   const demoHtml = read(indexRel);
-  assert(/noindex/.test(demoHtml), `${slug}: missing noindex`);
+  assert(/content="index,\s*follow"/.test(demoHtml), `${slug}: missing index, follow robots meta`);
   assert(
     new RegExp(`base href="/${slug}/"`).test(demoHtml),
     `${slug}: missing <base href="/${slug}/">`

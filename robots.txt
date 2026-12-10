@@ -1,3 +1,5 @@
-# EndlesslyGreene client preview platform — do not index
+# EndlesslyGreene client preview platform
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://preview.endlesslygreene.com/sitemap.xml
