@@ -80,6 +80,7 @@ Client look-and-feel must never live in `platform/`.
 | Tarrant Roofing | `tarrantroofing/` | https://preview.endlesslygreene.com/tarrantroofing/ |
 | Canek Roofing & Construction | `canekllc/` | https://preview.endlesslygreene.com/canekllc/ |
 | Ferris Roofing Contractors | `ferrisroofing/` | https://preview.endlesslygreene.com/ferrisroofing/ |
+| Gate City Renovations | `gatecityrenovations/` | https://preview.endlesslygreene.com/gatecityrenovations/ |
 
 Do **not** create a public index/listing page that enumerates all company demos.
 

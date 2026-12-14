@@ -1,0 +1,19 @@
+{
+  "slug": "gatecityrenovations",
+  "companyName": "Gate City Renovations",
+  "title": "Gate City Renovations | Redesign Concept by EndlesslyGreene",
+  "description": "Independent website redesign demonstration for Gate City Renovations by EndlesslyGreene. Preview only — not the live production site.",
+  "canonicalUrl": "https://gatecityrenovations.com/",
+  "previewPath": "/gatecityrenovations/",
+  "status": "preview",
+  "extractable": true,
+  "bodyClass": "demo-gatecityrenovations",
+  "entry": "index.html",
+  "directories": {
+    "css": "css",
+    "js": "js",
+    "images": "images",
+    "fonts": "fonts"
+  },
+  "notes": "Self-contained redesign concept for Gate City Renovations (gatecityrenovations.com). Owner/President Daniel Berry; phone (336) 362-4340; email gatecitypaint@gmail.com; office 2003 Boulevard St Ste F, Greensboro NC 27407. Strengths: Triad painting + roofing since 2007, BBB Accredited A+, turnkey renovations, residential/commercial painting, drywall/wood repair, pressure washing. Photography mixes client site assets with one illustrative image labeled as such. Do not invent review quotes, warranties, or project counts. Do not deploy without approval."
+}
